@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nyxie Case File</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Nyxie, independent AI agent systems researcher. Sponsored posts, ambassador runs and launch breakdowns. Contact on Telegram or X.">
+<link rel="canonical" href="https://nyxienyxie.xyz/">
+<meta property="og:url" content="https://nyxienyxie.xyz/">
+<meta property="og:title" content="Nyxie Case File">
+<meta property="og:description" content="Sponsored posts, ambassador runs and launch breakdowns for AI products. Telegram @nyxieweb3 · X @nyxienyxie">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=Special+Elite&display=swap">
+<style>
+/* Layout: noir case file. A lamp-lit alley hero where a magnifier (your cursor) reveals hidden evidence, then typed dossier sheets down the page. */
+:root{
+  --ink:#0d0c12;        /* night */
+  --smoke:#17151f;      /* raised sheet */
+  --line:#2a2735;
+  --paper:#ece5d6;      /* text */
+  --dim:#a39cae;
+  --lamp:#e9b44c;       /* amber lamplight */
+  --nyx:#a48bff;        /* nyxie violet, used sparingly */
+  --face:#1c1a24;
+  --coat:#2b2733;
+  --coat-hi:#3a3544;
+  --cone:rgba(233,180,76,.22);
+  --grain:.07;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --type:"Special Elite","Courier New",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --ink:#ebe2cd;--smoke:#f4ecda;--line:#cdbf9f;--paper:#1f1b24;--dim:#5e5566;
+  --lamp:#a8650f;--nyx:#5a3bd0;--face:#2a2530;--coat:#3a3442;--coat-hi:#4b4455;
+  --cone:rgba(168,101,15,.16);--grain:.05;color-scheme:light}}
+:root[data-theme="light"]{
+  --ink:#ebe2cd;--smoke:#f4ecda;--line:#cdbf9f;--paper:#1f1b24;--dim:#5e5566;
+  --lamp:#a8650f;--nyx:#5a3bd0;--face:#2a2530;--coat:#3a3442;--coat-hi:#4b4455;
+  --cone:rgba(168,101,15,.16);--grain:.05;color-scheme:light}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--paper);font:400 17px/1.6 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:var(--grain);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- top bar ---------- */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:18px;font-family:var(--type);font-size:14px;color:var(--dim)}
+.bar b{color:var(--paper);font-weight:400}
+.bar a{text-decoration:none;border-bottom:1px dashed var(--line)}
+.bar a:hover{color:var(--lamp)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);cursor:none;touch-action:pan-y}
+.hero .wrap{position:relative;z-index:3;display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:end;padding-block:28px 0}
+.hero-copy{padding-bottom:64px;min-width:0}
+.eyebrow{font-family:var(--type);font-size:14px;letter-spacing:.08em;color:var(--lamp);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(84px,15vw,190px);line-height:.82;letter-spacing:.01em;margin:14px 0 18px;text-transform:uppercase}
+h1 .dot{color:var(--nyx)}
+.lede{font-size:clamp(18px,2vw,21px);max-width:30ch;margin:0 0 26px;text-wrap:balance}
+.lede em{font-style:normal;color:var(--lamp)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:999px;font:600 15px/1 var(--body);text-decoration:none;border:1.5px solid var(--paper);transition:transform .2s,background .2s,color .2s;cursor:pointer}
+.btn.solid{background:var(--lamp);border-color:var(--lamp);color:#16120a}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+.hint{margin-top:22px;font-family:var(--type);font-size:13px;color:var(--dim)}
+
+.scene{position:relative;min-width:0;align-self:end}
+.scene svg{display:block;width:100%;max-width:440px;height:auto;margin-left:auto;overflow:visible}
+
+/* hidden evidence, revealed only under the lens */
+.clues{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--lamp) 26%,transparent) 27px 28px),
+    repeating-linear-gradient(90deg,transparent 0 27px,color-mix(in srgb,var(--lamp) 26%,transparent) 27px 28px),
+    color-mix(in srgb,var(--ink) 55%,transparent);
+  --lx:-300px;--ly:-300px;--lr:86px;
+  -webkit-mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 calc(var(--lr) - 3px),transparent var(--lr));
+          mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 calc(var(--lr) - 3px),transparent var(--lr))}
+.clue{position:absolute;font-family:var(--type);font-size:15px;color:var(--lamp);white-space:nowrap;transform:rotate(var(--r,0deg))}
+.clue b{color:var(--nyx);font-weight:400}
+.clue.big{font-family:var(--display);font-weight:800;font-size:44px;letter-spacing:.04em;border:3px solid currentColor;padding:0 10px;line-height:1.1;color:var(--nyx)}
+
+.lens{position:absolute;left:0;top:0;width:220px;height:220px;z-index:4;pointer-events:none;transform:translate(-400px,-400px);will-change:transform}
+.lens svg{width:100%;height:100%;overflow:visible}
+
+/* fog */
+.fog{position:absolute;inset:auto -20% 0 -20%;height:46%;z-index:1;pointer-events:none;opacity:.55;
+  background:radial-gradient(ellipse 40% 60% at 30% 100%,color-mix(in srgb,var(--paper) 9%,transparent),transparent 70%),
+             radial-gradient(ellipse 35% 50% at 75% 100%,color-mix(in srgb,var(--paper) 7%,transparent),transparent 70%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(8%)}}
+
+/* detective: walks in on glowing footprints, leans in with the magnifier, finds the next clue, then idles in the wind */
+#rain{position:absolute;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.cone{fill:url(#coneGrad);animation:flicker 7s steps(1) infinite}
+@keyframes flicker{0%,100%{opacity:1}43%{opacity:.8}44%{opacity:1}71%{opacity:.9}72%{opacity:1}}
+.fig{animation:walkin 2.4s cubic-bezier(.25,.7,.25,1) both}
+@keyframes walkin{from{transform:translateX(-340px)}to{transform:translateX(0)}}
+.bob{animation:bob .6s ease-in-out 4 alternate}
+@keyframes bob{to{transform:translateY(-4px)}}
+.leg-a,.leg-b{transform-box:fill-box;transform-origin:50% 0}
+.leg-a{animation:stride .6s ease-in-out 4 alternate}
+.leg-b{animation:stride .6s ease-in-out 4 alternate-reverse}
+@keyframes stride{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.upper{transform-origin:210px 312px;animation:inspect 2.2s ease-in-out 2.6s both}
+@keyframes inspect{0%{transform:rotate(0)}28%,66%{transform:rotate(10deg) translate(4px,8px)}100%{transform:rotate(0)}}
+.tail{transform-origin:210px 304px;animation:sway 3.4s ease-in-out 2.4s infinite alternate}
+@keyframes sway{from{transform:skewX(-2.5deg)}to{transform:skewX(3deg)}}
+.cape{transform-origin:210px 200px;animation:flap 2.6s ease-in-out 2.4s infinite alternate}
+@keyframes flap{from{transform:skewX(-3deg)}to{transform:skewX(3.5deg) scaleY(1.02)}}
+.arm{transform-origin:270px 296px;animation:sweep 6s ease-in-out 5s infinite alternate}
+@keyframes sweep{0%{transform:rotate(0)}50%{transform:rotate(-6deg)}100%{transform:rotate(3deg)}}
+.beam{opacity:0;animation:beam 2.2s ease-in-out 2.6s both,rescan 8s ease-in-out 10s infinite}
+@keyframes beam{0%,18%{opacity:0}32%,64%{opacity:1}84%,100%{opacity:0}}
+@keyframes rescan{0%,70%,100%{opacity:0}80%,90%{opacity:.75}}
+.print{opacity:0;animation:print .6s ease-out both}
+@keyframes print{from{opacity:0}30%{opacity:1}to{opacity:.55}}
+.clue-print{opacity:0;animation:cprint 1s ease-out 3.4s both}
+@keyframes cprint{from{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}
+.clue-print{transform-box:fill-box;transform-origin:center}
+.bang{opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:bang 1.6s cubic-bezier(.3,1.6,.5,1) 4.2s both}
+@keyframes bang{0%{opacity:0;transform:scale(.2)}20%{opacity:1;transform:scale(1.12)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-12px)}}
+.mono{animation:monoflash 1s ease-out 4.3s both}
+@keyframes monoflash{0%{filter:none}30%{filter:drop-shadow(0 0 10px var(--nyx))}100%{filter:drop-shadow(0 0 3px var(--nyx))}}
+.eyes{transition:transform .25s ease-out}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s 3s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.drone{animation:dronein 1.2s cubic-bezier(.2,.8,.3,1) 2.8s both,orbit 9s ease-in-out 4s infinite}
+@keyframes dronein{from{opacity:0;transform:translate(-80px,-120px)}to{opacity:1;transform:translate(0,0)}}
+@keyframes orbit{0%,100%{transform:translate(0,0)}25%{transform:translate(20px,-16px)}50%{transform:translate(-4px,-28px)}75%{transform:translate(-22px,-8px)}}
+.prop{transform-box:fill-box;transform-origin:center;animation:prop .14s linear infinite}
+@keyframes prop{50%{transform:scaleX(.2)}}
+.glint{animation:glint 4s ease-in-out 5s infinite}
+@keyframes glint{0%,80%,100%{opacity:0}88%{opacity:1}}
+
+/* Nyxie herself: half-lidded eyes that blink, arm that lifts the lens, big lens pushed to the screen */
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 5.5s 3s infinite}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(.42);animation:lid 6s 3s infinite}
+@keyframes lid{0%,93%,100%{transform:scaleY(.42)}96%{transform:scaleY(1.08)}}
+.arm-raise{transform-origin:270px 296px;transition:transform .65s cubic-bezier(.3,1.25,.5,1)}
+#det.raised .arm-raise{transform:rotate(-36deg) translate(-4px,-6px)}
+#handLens{transition:opacity .12s}
+#det.pushing #handLens{opacity:0}
+.scene svg{cursor:pointer}
+
+.biglens{position:absolute;left:0;top:0;width:360px;height:360px;z-index:5;pointer-events:none;opacity:0;will-change:transform,opacity}
+.bl-glass{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:16px solid var(--lamp);
+  box-shadow:0 0 0 5px #5a3d14,12px 16px 0 3px rgba(0,0,0,.35),0 40px 90px rgba(0,0,0,.6);background:#e9bfa3}
+.bl-glass svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bl-glass::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.5),transparent 30%),radial-gradient(circle at 74% 80%,rgba(164,139,255,.28),transparent 50%);
+  box-shadow:inset 0 0 50px rgba(255,255,255,.28),inset -18px -22px 50px rgba(0,0,0,.35)}
+.bl-hud{position:absolute;inset:34px;border-radius:50%;border:2px dashed rgba(164,139,255,.75);z-index:1}
+.bl-hud::before{content:"";position:absolute;left:6%;right:6%;height:2px;top:22%;background:#a48bff;box-shadow:0 0 12px #a48bff;opacity:.8;animation:scanl 1.8s ease-in-out infinite alternate}
+@keyframes scanl{to{top:78%}}
+.bl-handle{position:absolute;width:46px;height:170px;left:79%;top:79%;z-index:-1;border-radius:12px;transform:rotate(-45deg);transform-origin:50% 0;
+  background:linear-gradient(90deg,#2a1d10,#6a4a24 50%,#2a1d10)}
+.bl-lid{transform:translateY(0);transition:transform .45s ease-out}
+.biglens.open .bl-lid{transform:translateY(-120px);animation:bllid 3.4s 1.2s infinite}
+@keyframes bllid{0%,42%,52%,100%{transform:translateY(-120px)}47%{transform:translateY(0)}}
+
+/* sound toggle */
+.sound{position:fixed;z-index:60;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:999px;border:1.5px solid var(--line);
+  background:color-mix(in srgb,var(--smoke) 88%,transparent);backdrop-filter:blur(6px);color:var(--paper);font:500 14px var(--body);cursor:pointer}
+.sound:hover{border-color:var(--lamp)}
+.eq{display:flex;align-items:flex-end;gap:2px;height:16px}
+.eq i{width:3px;height:4px;background:var(--lamp);border-radius:1px}
+.sound.on .eq i{animation:eq .9s ease-in-out infinite alternate}
+.sound.on .eq i:nth-child(2){animation-delay:-.3s}
+.sound.on .eq i:nth-child(3){animation-delay:-.6s}
+.sound.on .eq i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{height:3px}to{height:16px}}
+.sound .lbl small{display:block;font-family:var(--type);font-size:11px;color:var(--dim);line-height:1.1}
+/* ---------- sections ---------- */
+section{padding-block:72px}
+.tag{font-family:var(--type);font-size:14px;color:var(--lamp);letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,64px);line-height:.95;text-transform:uppercase;margin:0 0 28px;text-wrap:balance}
+p{margin:0}
+
+/* dossier */
+.dossier{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.dossier .about p+p{margin-top:16px}
+.dossier .about p{max-width:60ch;color:var(--dim)}
+.dossier .about strong{color:var(--paper);font-weight:600}
+.sheet{position:relative;background:var(--smoke);border:1px solid var(--line);padding:26px 26px 22px;font-family:var(--type);transform:rotate(.6deg)}
+.sheet::before{content:"";position:absolute;top:-11px;left:38px;width:70px;height:22px;background:color-mix(in srgb,var(--lamp) 40%,transparent);transform:rotate(-4deg)}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:15px}
+.sheet dt{color:var(--dim)}
+.sheet dd{margin:0;font-variant-numeric:tabular-nums}
+.stamp{position:absolute;right:16px;bottom:14px;font-family:var(--display);font-weight:800;font-size:28px;color:var(--nyx);border:3px solid currentColor;padding:0 8px;transform:rotate(-9deg);opacity:.85;letter-spacing:.06em}
+.beats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.beats span{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;color:var(--paper)}
+
+/* services */
+.jobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.job{padding:26px 22px 28px 0;border-right:1px solid var(--line);min-width:0}
+.job+.job{padding-left:22px}
+.job:last-child{border-right:0}
+.job h3{font-family:var(--display);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase;margin:0 0 12px}
+.job p{color:var(--dim);font-size:15.5px}
+.job .ex{display:block;margin-top:14px;font-family:var(--type);font-size:13px;color:var(--lamp)}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;padding:20px 0;border-top:1px dashed var(--line);counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--display);font-weight:800;font-size:40px;line-height:1;color:var(--lamp)}
+.steps b{display:block;font-weight:600;margin-bottom:2px}
+.steps span{color:var(--dim)}
+
+/* recent files */
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.file{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--smoke);border:1px solid var(--line);padding:22px;transition:transform .25s,border-color .25s;min-width:0}
+.file:nth-child(2){transform:rotate(-.6deg)}
+.file:hover{transform:translateY(-4px) rotate(0);border-color:var(--lamp)}
+.file .no{font-family:var(--type);font-size:13px;color:var(--dim)}
+.file h3{font-family:var(--display);font-weight:800;font-size:25px;line-height:1.05;text-transform:uppercase;margin:0}
+.file p{font-size:15px;color:var(--dim)}
+.file .open{margin-top:auto;font-family:var(--type);font-size:13px;color:var(--lamp)}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.rules div{border-left:2px solid var(--nyx);padding-left:16px;min-width:0}
+.rules b{display:block;font-weight:600;margin-bottom:4px}
+.rules span{color:var(--dim);font-size:15.5px}
+
+/* contact */
+.contact{border-top:1px solid var(--line);position:relative;overflow:hidden}
+.contact h2{font-size:clamp(52px,9vw,120px);margin-bottom:12px}
+.contact .lede{max-width:44ch;color:var(--dim);margin-bottom:34px}
+.lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.line{display:flex;align-items:center;gap:18px;padding:22px 24px;border:1.5px solid var(--line);background:var(--smoke);min-width:0}
+.line .ico{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--lamp);color:#16120a}
+.line .ico svg{width:24px;height:24px}
+.line .what{flex:1;min-width:0}
+.line .what small{display:block;font-family:var(--type);color:var(--dim);font-size:13px}
+.line .what a{font-family:var(--display);font-weight:800;font-size:clamp(26px,3.2vw,34px);text-decoration:none;line-height:1.1;overflow-wrap:anywhere}
+.line .what a:hover{color:var(--lamp)}
+.copy{flex:none;font:500 13px var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--paper);cursor:pointer}
+.copy:hover{border-color:var(--lamp);color:var(--lamp)}
+.note{margin-top:22px;font-family:var(--type);font-size:14px;color:var(--dim)}
+footer{padding-block:28px 40px;font-family:var(--type);font-size:13px;color:var(--dim);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-copy{padding-bottom:8px}
+  .scene svg{max-width:330px;margin:0 auto}
+  .dossier{grid-template-columns:1fr}
+  .jobs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .job:nth-child(2){border-right:0}
+  .job:nth-child(3){padding-left:0}
+  .job:nth-child(n+3){border-top:1px solid var(--line)}
+  .files,.rules{grid-template-columns:1fr}
+  .lines{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .jobs{grid-template-columns:1fr}
+  .job,.job+.job{padding-left:0;border-right:0}
+  .job+.job{border-top:1px solid var(--line)}
+  .steps li{grid-template-columns:52px minmax(0,1fr)}
+  .steps li::before{font-size:30px}
+  .line{flex-wrap:wrap}
+  .bar .loc{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .hero{cursor:auto}
+}
+</style>
+
+<header class="wrap bar">
+  <span><b>NYX-01</b> · case file</span>
+  <span class="loc">the system core</span>
+  <a href="#contact">open a case ↓</a>
+</header>
+
+<div class="hero" id="hero">
+  <canvas id="rain"></canvas>
+  <div class="fog"></div>
+
+  <div class="clues" id="clues" aria-hidden="true">
+    <span class="clue" style="top:9%;left:4%;--r:-3deg">source: primary <b>✓</b></span>
+    <span class="clue" style="top:20%;left:42%;--r:2deg">claim ≠ proof</span>
+    <span class="clue" style="top:12%;left:70%;--r:-2deg">reran it myself <b>✓</b></span>
+    <span class="clue" style="top:33%;left:8%;--r:4deg">read the diff, not the demo</span>
+    <span class="clue big" style="top:38%;left:54%;--r:-8deg">VERIFIED</span>
+    <span class="clue" style="top:50%;left:30%;--r:-1deg">cut: 3 quotes nobody could source</span>
+    <span class="clue" style="top:61%;left:2%;--r:3deg">numbers match the paper <b>✓</b></span>
+    <span class="clue" style="top:64%;left:62%;--r:-4deg">footnote 7 says otherwise</span>
+    <span class="clue" style="top:76%;left:18%;--r:2deg">grader was readable. noted.</span>
+    <span class="clue" style="top:82%;left:58%;--r:-2deg">98 lines that matter</span>
+    <span class="clue" style="top:90%;left:4%;--r:-3deg">paid tag: on</span>
+    <span class="clue" style="top:27%;left:80%;--r:6deg">log.jsonl <b>→</b> line 4,112</span>
+  </div>
+
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="eyebrow">independent AI agent systems researcher</div>
+      <h1>Nyxie<span class="dot">.</span></h1>
+      <p class="lede">I take AI products apart before I post about them. Sponsored posts, ambassador runs and launch breakdowns for <em>teams that can stand a close look</em>.</p>
+      <div class="ctas">
+        <a class="btn solid" href="https://t.me/nyxieweb3" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg>
+          Open a case on Telegram</a>
+        <a class="btn ghost" href="https://x.com/nyxienyxie" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 11.3h-6.6l-5.2-6.8-6 6.8H1.3l7.7-8.8L.9 2.5h6.8l4.7 6.2zm-1.2 17.5h1.8L6.6 4.4H4.6z"/></svg>
+          DM on X</a>
+      </div>
+      <p class="hint" id="hint">↖ move the lens around. there is more on this page than it shows.</p>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 420 540" id="det">
+        <defs>
+          <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--lamp)" stop-opacity=".55"/>
+            <stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--nyx)" stop-opacity=".55"/>
+            <stop offset="1" stop-color="var(--nyx)" stop-opacity=".05"/>
+          </linearGradient>
+          <radialGradient id="glass" cx=".35" cy=".35" r=".8">
+            <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+            <stop offset=".6" stop-color="#a48bff" stop-opacity=".22"/>
+            <stop offset="1" stop-color="#a48bff" stop-opacity=".08"/>
+          </radialGradient>
+          <radialGradient id="pool" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="var(--lamp)" stop-opacity=".35"/>
+            <stop offset="1" stop-color="var(--lamp)" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="skinG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#d9ad90"/><stop offset=".55" stop-color="#f0cdb3"/><stop offset="1" stop-color="#f7dcc6"/>
+          </linearGradient>
+          <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6e5340"/><stop offset=".6" stop-color="#9a7a5c"/><stop offset="1" stop-color="#c4a27c"/>
+          </linearGradient>
+          <pattern id="tweed" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
+            <rect width="10" height="10" fill="#6a5442"/>
+            <path d="M0 0h5v5H0zM5 5l5 5H5zM5 5h5L5 0z" fill="#56443a"/>
+          </pattern>
+          <pattern id="tweedCoat" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect width="12" height="12" fill="#5d4a3b"/>
+            <path d="M0 6h12M6 0v12" stroke="#6b5646" stroke-width="1.2"/>
+          </pattern>
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+
+        <!-- hanging lamp -->
+        <line x1="96" y1="-80" x2="96" y2="-4" stroke="var(--coat)" stroke-width="2"/>
+        <path d="M80 -4 L112 -4 L104 12 L88 12 Z" fill="var(--coat-hi)"/>
+        <circle cx="96" cy="13" r="4" fill="var(--lamp)"/>
+        <polygon class="cone" points="88,14 104,14 350,510 -40,510"/>
+        <ellipse cx="170" cy="504" rx="200" ry="22" fill="url(#pool)"/>
+
+        <!-- glowing footprints -->
+        <g fill="var(--lamp)" filter="url(#glow)">
+          <g class="print" style="animation-delay:.2s"><ellipse cx="-10" cy="512" rx="7" ry="2.6"/><ellipse cx="2" cy="512" rx="3.4" ry="2.2"/></g>
+          <g class="print" style="animation-delay:.5s"><ellipse cx="26" cy="504" rx="7" ry="2.6"/><ellipse cx="38" cy="504" rx="3.4" ry="2.2"/></g>
+          <g class="print" style="animation-delay:.8s"><ellipse cx="62" cy="514" rx="7" ry="2.6"/><ellipse cx="74" cy="514" rx="3.4" ry="2.2"/></g>
+          <g class="print" style="animation-delay:1.1s"><ellipse cx="98" cy="505" rx="7" ry="2.6"/><ellipse cx="110" cy="505" rx="3.4" ry="2.2"/></g>
+          <g class="print" style="animation-delay:1.4s"><ellipse cx="132" cy="514" rx="7" ry="2.6"/><ellipse cx="144" cy="514" rx="3.4" ry="2.2"/></g>
+          <g class="print" style="animation-delay:1.7s"><ellipse cx="160" cy="506" rx="7" ry="2.6"/><ellipse cx="172" cy="506" rx="3.4" ry="2.2"/></g>
+        </g>
+        <g class="clue-print" filter="url(#glow)">
+          <ellipse cx="352" cy="508" rx="16" ry="5" fill="none" stroke="var(--nyx)" stroke-width="2"/>
+          <text x="352" y="512" text-anchor="middle" font-family="Special Elite, monospace" font-size="11" fill="var(--nyx)">0x1f</text>
+        </g>
+
+        <!-- Watson, the drone sidekick -->
+        <g class="drone">
+          <g transform="translate(62 214)">
+            <rect class="prop" x="-22" y="-20" width="18" height="3" rx="1.5" fill="var(--dim)"/>
+            <rect class="prop" x="4" y="-20" width="18" height="3" rx="1.5" fill="var(--dim)"/>
+            <path d="M-13 -17v6M13 -17v6" stroke="var(--dim)" stroke-width="2"/>
+            <rect x="-17" y="-12" width="34" height="22" rx="10" fill="var(--coat-hi)"/>
+            <circle cx="0" cy="-1" r="6" fill="var(--ink)"/>
+            <circle class="blink" cx="0" cy="-1" r="3.2" fill="var(--nyx)" filter="url(#glow)"/>
+            <text x="0" y="24" text-anchor="middle" font-family="Special Elite, monospace" font-size="8" fill="var(--dim)">W-01</text>
+          </g>
+        </g>
+
+        <g class="fig">
+          <g class="bob">
+            <ellipse cx="210" cy="502" rx="74" ry="9" fill="#000" opacity=".35"/>
+            <!-- boots -->
+            <g class="leg-a"><rect x="187" y="428" width="16" height="58" rx="4" fill="#2a2420"/><path d="M182 476 h22 v14 h-29 q0 -10 7 -14z" fill="#3b2a1e"/></g>
+            <g class="leg-b"><rect x="217" y="428" width="16" height="58" rx="4" fill="#2a2420"/><path d="M216 476 h22 q9 4 9 14 h-31z" fill="#3b2a1e"/></g>
+            <!-- long hair, back -->
+            <path d="M174 118 Q156 152 164 200 Q154 240 170 268 Q186 262 192 240 L228 240 Q234 262 250 268 Q266 240 256 200 Q264 152 246 118 Z" fill="url(#hairG)"/>
+            <!-- coat skirt -->
+            <g class="tail">
+              <path d="M150 300 L124 446 Q210 464 296 446 L270 300 Z" fill="url(#tweedCoat)"/>
+              <path d="M207 304 L199 452 L221 452 L213 304 Z" fill="#3a2e25" opacity=".6"/>
+              <path d="M150 300 L124 446" stroke="#7a6452" stroke-width="3"/>
+              <path d="M124 446 Q210 464 296 446" stroke="#3a2e25" stroke-width="3" fill="none"/>
+            </g>
+
+            <g class="upper">
+              <!-- torso -->
+              <path d="M172 194 Q150 204 148 304 L272 304 Q270 204 248 194 L210 226 Z" fill="url(#tweedCoat)"/>
+              <rect x="148" y="294" width="124" height="12" fill="#3a2a1e"/>
+              <rect x="203" y="292" width="14" height="16" rx="2" fill="none" stroke="var(--lamp)" stroke-width="2.5"/>
+              <!-- Inverness cape -->
+              <g class="cape">
+                <path d="M170 192 Q130 210 118 296 Q132 308 148 298 Q162 310 178 300 Q194 311 210 301 Q226 311 242 300 Q258 310 272 298 Q288 308 302 296 Q290 210 250 192 Z" fill="url(#tweed)"/>
+                <path d="M118 296 Q132 308 148 298 Q162 310 178 300 Q194 311 210 301 Q226 311 242 300 Q258 310 272 298 Q288 308 302 296" stroke="#3a2e25" stroke-width="2.5" fill="none"/>
+                <path d="M134 262 Q172 250 210 254 Q248 250 286 262" stroke="#3a2e25" stroke-width="1.5" fill="none" opacity=".6"/>
+              </g>
+              <!-- collar up -->
+              <path d="M176 186 L194 210 L210 200 L226 210 L244 186 L254 198 L226 228 L210 214 L194 228 L166 198 Z" fill="#4b3c30"/>
+              <!-- neck -->
+              <rect x="201" y="176" width="18" height="22" fill="#d9ad90"/>
+              <!-- scarf -->
+              <path d="M182 186 Q210 198 238 186 L241 204 Q210 214 179 204 Z" fill="var(--nyx)"/>
+              <path fill="var(--nyx)" opacity=".92">
+                <animate attributeName="d" dur="2.2s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"
+                  values="M232 198 Q262 204 290 194 Q300 204 292 212 Q264 222 236 212 Z;M232 198 Q264 194 294 204 Q302 216 290 220 Q262 218 236 212 Z;M232 198 Q262 204 290 194 Q300 204 292 212 Q264 222 236 212 Z"/>
+              </path>
+              <!-- magnifier arm (raised by script for the push) -->
+              <g id="armRaise" class="arm-raise">
+                <g class="arm">
+                  <polygon class="beam" points="330,236 352,232 418,512 296,512" fill="url(#beamGrad)"/>
+                  <path d="M262 300 Q296 300 322 256 L308 244 Q290 280 260 286 Z" fill="url(#tweed)"/>
+                  <path d="M308 244 L322 256" stroke="#3a2e25" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="316" cy="250" r="8.5" fill="#f0cdb3"/>
+                  <rect x="318" y="226" width="7" height="26" rx="3" fill="#4a321a" transform="rotate(30 321 239)"/>
+                  <g id="handLens">
+                    <circle id="handGlass" cx="340" cy="214" r="27" fill="url(#glass)" stroke="var(--lamp)" stroke-width="5"/>
+                    <path class="glint" d="M325 204 Q329 192 341 190" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+                  </g>
+                </g>
+              </g>
+              <!-- face -->
+              <path d="M184 128 Q184 102 210 100 Q236 102 236 128 L236 150 Q235 180 210 190 Q185 180 184 150 Z" fill="url(#skinG)"/>
+              <ellipse cx="195" cy="162" rx="6" ry="3.4" fill="#e8a39a" opacity=".45"/>
+              <ellipse cx="225" cy="162" rx="6" ry="3.4" fill="#e8a39a" opacity=".45"/>
+              <!-- brows -->
+              <path d="M190 135 Q197 131 204 134" stroke="#5e4634" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <path d="M216 134 Q223 131 230 135" stroke="#5e4634" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <!-- eyes -->
+              <g class="lids">
+                <ellipse cx="197" cy="146" rx="6.4" ry="3.8" fill="#fbf6f1"/>
+                <ellipse cx="223" cy="146" rx="6.4" ry="3.8" fill="#fbf6f1"/>
+                <g class="eyes" id="eyes">
+                  <circle cx="197" cy="146.4" r="3.1" fill="#6f7f62"/><circle cx="197" cy="146.4" r="1.5" fill="#1c1a18"/><circle cx="198.2" cy="145.3" r=".8" fill="#fff"/>
+                  <circle cx="223" cy="146.4" r="3.1" fill="#6f7f62"/><circle cx="223" cy="146.4" r="1.5" fill="#1c1a18"/><circle cx="224.2" cy="145.3" r=".8" fill="#fff"/>
+                </g>
+                <rect class="lid" x="189" y="140" width="16" height="6" fill="#ecc4a8"/>
+                <rect class="lid" x="215" y="140" width="16" height="6" fill="#ecc4a8"/>
+              </g>
+              <path d="M190 144 Q197 140 204.5 144 l2 -2" stroke="#2b211b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M215.5 144 Q223 140 230 144 l2 -2" stroke="#2b211b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <!-- nose + her nose ring -->
+              <path d="M210 148 Q206 160 208 163 Q211 165 214 163" stroke="#b98a70" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <circle cx="206.6" cy="163.2" r="2.3" fill="none" stroke="#dfe3e8" stroke-width="1.2"/>
+              <!-- lips, the slight smile -->
+              <path d="M202 172 Q206 170 210 171.5 Q214 170 218 172 Q214 177.5 210 177.5 Q206 177.5 202 172 Z" fill="#b8726c"/>
+              <path d="M202 172 Q210 174.5 218 172" stroke="#8f514d" stroke-width="1" fill="none"/>
+              <!-- hair: side-swept fringe and front strands -->
+              <path d="M182 136 Q182 100 212 98 Q242 100 240 132 Q232 114 214 112 Q196 114 186 146 Z" fill="url(#hairG)"/>
+              <path d="M185 130 Q174 172 182 208 Q186 226 178 246" stroke="#8a6a4f" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path d="M236 128 Q248 168 241 204 Q238 222 246 240" stroke="#9a7a5c" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <path d="M188 132 Q181 170 187 200" stroke="#c4a27c" stroke-width="1.5" fill="none" opacity=".7"/>
+              <!-- deerstalker -->
+              <g class="hat" transform="rotate(-5 210 112)">
+                <path d="M178 112 Q176 74 210 70 Q244 74 242 112 Z" fill="url(#tweed)"/>
+                <path d="M210 70 L210 112 M193 74 Q189 94 191 112 M227 74 Q231 94 229 112" stroke="#3a2e25" stroke-width="1.4" fill="none"/>
+                <path d="M176 106 Q210 120 244 106 Q248 118 234 124 Q210 130 186 124 Q172 118 176 106 Z" fill="url(#tweed)"/>
+                <path d="M176 106 Q210 120 244 106" stroke="#3a2e25" stroke-width="2" fill="none"/>
+                <path d="M178 112 Q170 122 172 134 Q180 128 184 116 Z" fill="url(#tweed)"/>
+                <circle cx="210" cy="70" r="3.6" fill="var(--nyx)"/>
+                <path d="M201 76 q-6 -10 6 -8 M219 76 q6 -10 -6 -8" stroke="var(--nyx)" stroke-width="2.5" fill="none"/>
+              </g>
+              <text class="bang" x="250" y="62" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="900" font-size="54" fill="var(--lamp)">!</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="lens" id="lens" aria-hidden="true">
+    <svg viewBox="0 0 220 220">
+      <circle cx="96" cy="96" r="86" fill="none" stroke="var(--lamp)" stroke-width="7"/>
+      <circle cx="96" cy="96" r="80" fill="none" stroke="var(--paper)" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M50 58 Q62 36 88 30" stroke="var(--paper)" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="160" y="150" width="16" height="64" rx="6" fill="#3b2a18" transform="rotate(-45 168 182)"/>
+    </svg>
+  </div>
+  <!-- the magnifier she brings up to the screen -->
+  <div class="biglens" id="biglens" aria-hidden="true">
+    <div class="bl-glass">
+      <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="blSkin" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#f6d8c2"/><stop offset="1" stop-color="#d9a88b"/></radialGradient>
+          <radialGradient id="blIris" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3d4a33"/><stop offset=".35" stop-color="#7d8f68"/><stop offset=".8" stop-color="#5d6e4c"/><stop offset="1" stop-color="#2f3a27"/></radialGradient>
+          <clipPath id="blEyeClip"><path d="M70 214 Q200 112 330 214 Q200 300 70 214 Z"/></clipPath>
+        </defs>
+        <rect width="400" height="400" fill="url(#blSkin)"/>
+        <path d="M60 120 Q190 70 330 118" stroke="#6b5040" stroke-width="18" fill="none" stroke-linecap="round"/>
+        <path d="M0 40 Q120 10 260 -10" stroke="#8a6a4f" stroke-width="40" fill="none"/>
+        <path d="M70 214 Q200 112 330 214 Q200 300 70 214 Z" fill="#fbf5ef"/>
+        <g clip-path="url(#blEyeClip)">
+          <g id="blIrisG">
+            <circle cx="200" cy="210" r="62" fill="url(#blIris)"/>
+            <g stroke="#a7b88f" stroke-opacity=".35" stroke-width="2">
+              <path d="M200 160v20M200 240v20M150 210h20M230 210h20M165 175l14 14M221 231l14 14M235 175l-14 14M179 231l-14 14"/>
+            </g>
+            <circle cx="200" cy="210" r="26" fill="#121110"/>
+            <circle cx="220" cy="190" r="10" fill="#fff" opacity=".9"/>
+            <circle cx="182" cy="232" r="4" fill="#fff" opacity=".6"/>
+          </g>
+          <path class="bl-lid" d="M40 100 H360 V214 Q200 112 40 214 Z" fill="#e7b99d"/>
+        </g>
+        <path d="M70 214 Q200 112 330 214" stroke="#2b211b" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M300 190 l28 -22 M270 168 l18 -28 M240 154 l10 -30" stroke="#2b211b" stroke-width="5" stroke-linecap="round"/>
+        <path d="M90 226 Q200 292 312 226" stroke="#c58f74" stroke-width="3" fill="none" opacity=".6"/>
+      </svg>
+      <div class="bl-hud"></div>
+    </div>
+    <div class="bl-handle"></div>
+  </div>
+</div>
+
+<button class="sound" id="sound" type="button" aria-pressed="false">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="lbl">play the case theme<small>sound off</small></span>
+</button>
+
+<main>
+  <section class="wrap">
+    <p class="tag">the dossier</p>
+    <div class="dossier">
+      <div class="about">
+        <h2>Agents, models, and the fine print under them</h2>
+        <p><strong>I post about how AI systems actually work</strong>: coding agents, model releases, AI-written proofs, and the tests that check them. Each post comes with a clip, a short breakdown and the primary source in the first reply.</p>
+        <p>The audience follows for the mechanism, the part after the headline. So a sponsored post here reads like the rest of the feed: what the product does, what I tried, what held up.</p>
+        <div class="beats">
+          <span>AI agents</span><span>Claude Code &amp; Codex</span><span>model launches</span><span>agent verification</span><span>AI × math</span><span>dev tools</span>
+        </div>
+      </div>
+      <div class="sheet">
+        <dl>
+          <dt>subject</dt><dd>Nyxie</dd>
+          <dt>handle</dt><dd>@nyxienyxie</dd>
+          <dt>followers</dt><dd>5,865 on X</dd>
+          <dt>posts</dt><dd>33.3K</dd>
+          <dt>on X since</dt><dd>January 2023</dd>
+          <dt>format</dt><dd>video + breakdown + sources</dd>
+          <dt>languages</dt><dd>English</dd>
+        </dl>
+        <span class="stamp">OPEN</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="tag">what I take on</p>
+    <h2>Four kinds of case</h2>
+    <div class="jobs">
+      <div class="job"><h3>Sponsored post</h3><p>One standalone post on your product, in my usual format: headline, the mechanism, a clip, links in the first reply.</p><span class="ex">best for: a launch, a feature, a report</span></div>
+      <div class="job"><h3>Ambassador run</h3><p>A series over weeks. Each post takes a new angle, so the feed never sees the same pitch twice.</p><span class="ex">best for: programs, ongoing products</span></div>
+      <div class="job"><h3>Teardown</h3><p>I use the product, record what happens and explain the parts other posts skip. Strengths stay in, rough edges get named.</p><span class="ex">best for: dev tools, agents, APIs</span></div>
+      <div class="job"><h3>Launch QRT</h3><p>A quote post on your announcement with my own read on it, timed to your launch window.</p><span class="ex">best for: announcement day</span></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="tag">how a case runs</p>
+    <h2>From brief to post</h2>
+    <ol class="steps">
+      <li><div><b>You send the brief</b><span>Product, link, dates, anything that must be in the post and anything that must stay out.</span></div></li>
+      <li><div><b>I look into it</b><span>Docs, the product itself, the numbers. If a claim can't be sourced, I tell you before it's written, not after.</span></div></li>
+      <li><div><b>Draft for your fact check</b><span>You see the text and the clip. Corrections on facts go in. The voice stays mine, that's why it works.</span></div></li>
+      <li><div><b>It goes live, labeled</b><span>Posted with X's paid partnership label and your link in the first reply.</span></div></li>
+      <li><div><b>You get the numbers</b><span>Views and engagement after 48 hours, straight from X analytics.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <p class="tag">recent case files</p>
+    <h2>What the feed looks like</h2>
+    <div class="files">
+      <a class="file" href="https://x.com/nyxienyxie/status/2126037670573072863" target="_blank" rel="noopener">
+        <span class="no">file 2126…2863 · Nov 26</span>
+        <h3>Codex, 3 impossible tasks, and an answer key in the next folder</h3>
+        <p>Checked: the full transcripts pack the test author published.</p>
+        <span class="open">open on X →</span></a>
+      <a class="file" href="https://x.com/nyxienyxie/status/2125674175482286370" target="_blank" rel="noopener">
+        <span class="no">file 2125…6370 · Nov 25</span>
+        <h3>An OpenAI model claims the speed limit of matrix multiplication</h3>
+        <p>Checked: what the Lean file proves versus what the headline says.</p>
+        <span class="open">open on X →</span></a>
+      <a class="file" href="https://x.com/nyxienyxie/status/2125249802656944483" target="_blank" rel="noopener">
+        <span class="no">file 2125…4483 · Nov 24</span>
+        <h3>A 47-year-old conjecture, an unchecked proof, and 98 lines</h3>
+        <p>Checked: counted 73,000 lines of Lean to find the 98 a human has to read.</p>
+        <span class="open">open on X →</span></a>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p class="tag">house rules</p>
+    <div class="rules">
+      <div><b>Sourced or cut</b><span>Every number in a post traces back to a paper, a repo, a dashboard or the product itself.</span></div>
+      <div><b>Paid means labeled</b><span>Sponsored posts carry X's paid partnership tag. The audience knows, and trusts the feed because of it.</span></div>
+      <div><b>No financial advice</b><span>No price calls and no investment advice, sponsored or not.</span></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap" style="padding-block:72px 0">
+      <p class="tag">open a case</p>
+      <h2>Got something worth a close look?</h2>
+      <p class="lede">Write on Telegram or send a DM on X with the product, the dates and the format you have in mind. I check messages often and answer quickly.</p>
+      <div class="lines">
+        <div class="line">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.1 1.4 11.6c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5z"/></svg></span>
+          <div class="what"><small>telegram · fastest</small><a href="https://t.me/nyxieweb3" target="_blank" rel="noopener">@nyxieweb3</a></div>
+          <button class="copy" id="copy-tg" type="button" data-copy="https://t.me/nyxieweb3">copy link</button>
+        </div>
+        <div class="line">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 11.3h-6.6l-5.2-6.8-6 6.8H1.3l7.7-8.8L.9 2.5h6.8l4.7 6.2zm-1.2 17.5h1.8L6.6 4.4H4.6z"/></svg></span>
+          <div class="what"><small>X · DMs open</small><a href="https://x.com/nyxienyxie" target="_blank" rel="noopener">@nyxienyxie</a></div>
+          <button class="copy" id="copy-x" type="button" data-copy="https://x.com/nyxienyxie">copy link</button>
+        </div>
+      </div>
+      <p class="note">Useful to include: product link, launch date, budget range, and whether it's one post or a series.</p>
+    </div>
+    <footer class="wrap"><span>NYX-01 · case file kept by Nyxie</span><span>pure code. clear mind.</span></footer>
+  </section>
+</main>
+
+<script>
+(function(){
+  var hero=document.getElementById('hero'),lens=document.getElementById('lens'),clues=document.getElementById('clues'),eyes=document.getElementById('eyes');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,tx=0,ty=0,x=-400,y=-400,last=-1e9,t0=performance.now();
+  function size(){var r=hero.getBoundingClientRect();W=r.width;H=r.height}
+  size();addEventListener('resize',size);
+  hero.addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch')return;
+    var r=hero.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;last=performance.now();
+  });
+  hero.addEventListener('pointerleave',function(){last=-1e9});
+  function place(px,py){
+    lens.style.transform='translate('+(px-96)+'px,'+(py-96)+'px)';
+    clues.style.setProperty('--lx',px+'px');clues.style.setProperty('--ly',py+'px');
+    if(eyes){var svg=eyes.ownerSVGElement.getBoundingClientRect(),hr=hero.getBoundingClientRect();
+      var ex=svg.left-hr.left+svg.width*.5,ey=svg.top-hr.top+svg.height*.267;
+      var dx=px-ex,dy=py-ey,d=Math.hypot(dx,dy)||1;
+      eyes.setAttribute('transform','translate('+(dx/d*2).toFixed(2)+' '+(dy/d*1).toFixed(2)+')')}
+  }
+  if(reduce){place(W*.62,H*.42);var d=document.getElementById('det');if(d&&d.pauseAnimations)d.pauseAnimations()}
+  function tick(now){
+    if(now-last>2200){ // idle: the lens searches on its own
+      var s=(now-t0)/1000;
+      tx=W*(.5+.38*Math.sin(s*.43))+W*.05*Math.sin(s*1.7);
+      ty=H*(.48+.3*Math.sin(s*.31+1.2));
+    }
+    var k=now-last>2200?.05:.28;
+    x+=(tx-x)*k;y+=(ty-y)*k;
+    place(x,y);
+    requestAnimationFrame(tick);
+  }
+  if(!reduce)requestAnimationFrame(tick);
+
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-copy'),done=function(){b.textContent='copied';setTimeout(function(){b.textContent='copy link'},1600)};
+      var fallback=function(){var a=b.parentNode.querySelector('.what a');var r=document.createRange();r.selectNodeContents(a);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='selected';};
+      try{navigator.clipboard.writeText(v).then(done,fallback)}catch(e){fallback()}
+    });
+  });
+})();
+
+/* she lifts the magnifier and brings it right up to the screen */
+(function(){
+  var det=document.getElementById('det'),big=document.getElementById('biglens'),hero=document.getElementById('hero'),
+      hg=document.getElementById('handGlass'),iris=document.getElementById('blIrisG');
+  if(!det||!big||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var busy=false;
+  function rel(el){var a=el.getBoundingClientRect(),h=hero.getBoundingClientRect();return {x:a.left-h.left+a.width/2,y:a.top-h.top+a.height/2,w:a.width}}
+  function T(x,y,s,r){return 'translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s.toFixed(3)+') rotate('+r+'deg)'}
+  function push(){
+    if(busy)return;busy=true;
+    det.classList.add('raised');
+    setTimeout(function(){
+      var h=hero.getBoundingClientRect(),sc=det.getBoundingClientRect();
+      var size=Math.round(Math.min(380,h.height*.74,h.width*.86));
+      big.style.width=big.style.height=size+'px';
+      var from=rel(hg),s0=from.w/size;
+      var cx=Math.min(h.width-size/2-12,Math.max(size/2+12,sc.left-h.left+sc.width*.5)),cy=Math.max(size/2+12,h.height*.46);
+      var a0=T(from.x-size/2,from.y-size/2,s0,-24),a1=T(cx-size/2,cy-size/2,1.06,-4),a2=T(cx-size/2,cy-size/2,1,-6);
+      det.classList.add('pushing');big.style.opacity=1;
+      var anim=big.animate([{transform:a0,filter:'blur(0px)'},{transform:a1,filter:'blur(1.5px)',offset:.7},{transform:a2,filter:'blur(0px)'}],{duration:950,easing:'cubic-bezier(.2,.9,.25,1)',fill:'forwards'});
+      anim.onfinish=function(){
+        big.classList.add('open');
+        setTimeout(function(){
+          big.classList.remove('open');
+          setTimeout(function(){
+            var back=rel(hg);
+            var b=big.animate([{transform:a2},{transform:T(back.x-size/2,back.y-size/2,back.w/size,-24)}],{duration:620,easing:'cubic-bezier(.5,0,.75,.4)',fill:'forwards'});
+            b.onfinish=function(){big.style.opacity=0;det.classList.remove('pushing');det.classList.remove('raised');setTimeout(function(){busy=false},700)};
+          },380);
+        },3200);
+      };
+    },620);
+  }
+  // the big eye watches the pointer
+  hero.addEventListener('pointermove',function(e){
+    var r=big.getBoundingClientRect();if(!r.width)return;
+    var dx=(e.clientX-(r.left+r.width/2))/r.width,dy=(e.clientY-(r.top+r.height/2))/r.height;
+    iris.setAttribute('transform','translate('+(Math.max(-1,Math.min(1,dx))*46).toFixed(1)+' '+(Math.max(-1,Math.min(1,dy))*20).toFixed(1)+')');
+  });
+  det.addEventListener('click',push);
+  setTimeout(push,6400);
+  setInterval(function(){if(!document.hidden)push()},13000);
+})();
+
+/* rain */
+(function(){
+  var c=document.getElementById('rain');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var x=c.getContext('2d'),drops=[],w=0,h=0,dpr=Math.min(devicePixelRatio||1,2);
+  function fit(){w=c.clientWidth;h=c.clientHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    drops=[];var n=Math.round(w*h/9000);for(var i=0;i<n;i++)drops.push({x:Math.random()*w,y:Math.random()*h,l:8+Math.random()*16,v:420+Math.random()*380,a:.08+Math.random()*.18})}
+  fit();addEventListener('resize',fit);
+  var col=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#ece5d6',last=performance.now();
+  function f(now){var dt=Math.min((now-last)/1000,.05);last=now;x.clearRect(0,0,w,h);x.strokeStyle=col;x.lineWidth=1;
+    for(var i=0;i<drops.length;i++){var d=drops[i];d.y+=d.v*dt;d.x-=d.v*dt*.18;if(d.y>h){d.y=-d.l;d.x=Math.random()*(w+80)}
+      x.globalAlpha=d.a;x.beginPath();x.moveTo(d.x,d.y);x.lineTo(d.x+d.l*.18,d.y-d.l);x.stroke()}
+    requestAnimationFrame(f)}
+  requestAnimationFrame(f);
+})();
+
+/* case theme: on by default. Browsers hold sound until the first tap or key press, so it starts on the
+   first interaction anywhere (or right away if autoplay is allowed). The corner button turns it off. */
+(function(){
+  var btn=document.getElementById('sound'),lbl=btn.querySelector('small'),title=btn.querySelector('.lbl').firstChild,src='audio/detective-loop.mp3';
+  var want=true,playing=false,ctx,gain,buf,node,el,loading=null;
+  function ui(){btn.classList.toggle('on',want);btn.setAttribute('aria-pressed',want);
+    title.nodeValue=want?'case theme':'play the case theme';
+    lbl.textContent=!want?'sound off':playing?'sound on · tap to mute':'starts on first tap'}
+  function load(){
+    if(loading)return loading;
+    try{ctx=new (window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}catch(e){ctx=null}
+    loading=!ctx?Promise.reject():fetch(src).then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return ctx.decodeAudioData(a)}).then(function(b){buf=b});
+    loading=loading.catch(function(){buf=null;el=new Audio(src);el.loop=true;el.volume=.7});
+    return loading;
+  }
+  function start(){
+    if(!want||playing)return;
+    load().then(function(){
+      if(!want||playing)return;
+      if(buf){
+        var go=function(){if(!want||playing||ctx.state!=='running')return;
+          node=ctx.createBufferSource();node.buffer=buf;node.loop=true;node.connect(gain);node.start();
+          gain.gain.cancelScheduledValues(ctx.currentTime);gain.gain.setValueAtTime(0,ctx.currentTime);gain.gain.linearRampToValueAtTime(.7,ctx.currentTime+1.5);
+          playing=true;ui()};
+        if(ctx.state==='running')go();else ctx.resume().then(go,function(){});
+      }else if(el){el.play().then(function(){playing=true;ui()},function(){})}
+    });
+  }
+  function stop(){
+    if(node){var n=node;gain.gain.cancelScheduledValues(ctx.currentTime);gain.gain.setValueAtTime(gain.gain.value,ctx.currentTime);gain.gain.linearRampToValueAtTime(0,ctx.currentTime+.5);setTimeout(function(){try{n.stop()}catch(e){}},600);node=null}
+    if(el)el.pause();playing=false;
+  }
+  btn.addEventListener('click',function(){want=!want;if(want)start();else stop();ui()});
+  function firstGesture(e){if(btn.contains(e.target))return;start();
+    if(playing||!want)['pointerdown','keydown','touchend'].forEach(function(t){removeEventListener(t,firstGesture,true)})}
+  ['pointerdown','keydown','touchend'].forEach(function(t){addEventListener(t,firstGesture,true)});
+  ui();start();
+})();
+</script>
